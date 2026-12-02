@@ -1,5 +1,5 @@
 // CekHoaks Mobile Application Client Engine
-const API_BASE = window.location.origin.includes("localhost") || window.location.origin.includes("127.0.0.1")
+const API_BASE = window.location.protocol.startsWith("http")
   ? window.location.origin
   : "http://127.0.0.1:8080";
 

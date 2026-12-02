@@ -6,7 +6,7 @@ import time
 import hashlib
 import re
 import mimetypes
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
 # Import modules
@@ -585,13 +585,14 @@ class AppRequestHandler(BaseHTTPRequestHandler):
         }
 
 def run_server(port: int = 8080):
-    candidate_ports = [port, 8000, 5000, 3000, 8888, 8085]
+    is_cloud = bool(os.environ.get("PORT") or os.environ.get("RENDER"))
+    candidate_ports = [port] if is_cloud else [port, 8000, 5000, 3000, 8888, 8085]
     httpd = None
     selected_port = port
     for p in candidate_ports:
         try:
             server_address = ("0.0.0.0", p)
-            httpd = HTTPServer(server_address, AppRequestHandler)
+            httpd = ThreadingHTTPServer(server_address, AppRequestHandler)
             selected_port = p
             break
         except OSError as e:
@@ -602,7 +603,7 @@ def run_server(port: int = 8080):
         return
 
     print("=" * 70, flush=True)
-    print(f"[*] Server REST API & Mobile Web App Aktif di: http://127.0.0.1:{selected_port}", flush=True)
+    print(f"[*] Server REST API & Mobile Web App Aktif di: http://0.0.0.0:{selected_port}", flush=True)
     print(f"[*] Dokumentasi Endpoint API:", flush=True)
     print(f"    - POST /api/v1/classify/text   (Klasifikasi Teks Bebas + XAI)", flush=True)
     print(f"    - POST /api/v1/classify/url    (Scraping Tautan Web Berita)", flush=True)
@@ -620,5 +621,5 @@ def run_server(port: int = 8080):
         httpd.server_close()
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", 8080))
     run_server(port)

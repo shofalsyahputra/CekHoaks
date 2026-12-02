@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cekhoaks-ai
+    runtime: python
+    plan: free
+    buildCommand: "python -m py_compile run_server.py backend/api/server.py"
+    startCommand: "python -u run_server.py"
+    healthCheckPath: /api/v1/model/metrics
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

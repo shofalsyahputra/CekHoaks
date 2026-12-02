@@ -2,10 +2,10 @@
   "name": "CekHoaks Mobile - Deteksi Berita AI",
   "short_name": "CekHoaks",
   "description": "Aplikasi Deteksi Berita Hoaks & Fakta Bahasa Indonesia Berbasis Multinomial Naive Bayes & Explainable AI",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#4f46e5",
+  "background_color": "#090d16",
+  "theme_color": "#0f766e",
   "icons": [
     {
       "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>",

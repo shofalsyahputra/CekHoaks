@@ -8,7 +8,7 @@ if __name__ == "__main__":
     current_dir = os.path.dirname(os.path.abspath(__file__))
     backend_dir = os.path.join(current_dir, "backend")
     sys.path.insert(0, backend_dir)
-    
+
     from api.server import run_server
     env_port = os.environ.get("PORT")
     port = int(sys.argv[1]) if len(sys.argv) > 1 else (int(env_port) if env_port else 8080)
